@@ -1,6 +1,6 @@
 // PVHS Tools — Service Worker
 // Provides: offline caching + notification delivery support
-const CACHE = 'pvhs-v65';
+const CACHE = 'pvhs-v66';
 const PRECACHE = [
   './index.html',
   './countdown.html',

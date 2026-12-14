@@ -54,10 +54,9 @@ const minimumDays = new Set([
   "2027-02-26","2027-03-25","2027-04-16"
 ]);
 
-// Finals dates confirmed (Dec 16-18, 2026 · Jun 7-9, 2027) — schedule not yet published.
-// Kept empty so these days default to their regular / collaboration schedule until finalized.
+// Finals dates confirmed (Dec 16-18, 2026 · Jun 7-9, 2027). Fall schedule published 12/14/2026.
 const finalsDays = new Set([
-  // "2026-12-16","2026-12-17","2026-12-18",
+  "2026-12-16","2026-12-17","2026-12-18",
   // "2027-06-07","2027-06-08","2027-06-09"
 ]);
 
@@ -111,9 +110,9 @@ const schedules = {
   ]
 };
 
-// 2026-27 finals schedule TBD — map kept empty so those days default to regular schedule
+// Fall 2026 finals schedule published 12/14/2026. Spring 2027 still TBD.
 const finalsMap = {
-  // "2026-12-16":"finals_1","2026-12-17":"finals_2","2026-12-18":"finals_3",
+  "2026-12-16":"finals_1","2026-12-17":"finals_2","2026-12-18":"finals_3",
   // "2027-06-07":"finals_1","2027-06-08":"finals_2","2027-06-09":"finals_3"
 };
 
