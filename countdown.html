@@ -3032,11 +3032,46 @@
         const gradPast   = todayStr > grad;
 
         // ── Fall Finals (chronological first) ──────────────────────────
+        // Build a per-day card for each finals day using schedules.finals_1/2/3
+        function _rangeDates(startISO, endISO) {
+          const out = [];
+          const s = new Date(startISO + 'T12:00:00');
+          const e = new Date(endISO + 'T12:00:00');
+          for (let d = new Date(s); d <= e; d.setDate(d.getDate() + 1)) {
+            out.push(new Intl.DateTimeFormat('en-CA', {timeZone, year:'numeric', month:'2-digit', day:'2-digit'}).format(d));
+          }
+          return out;
+        }
+        function _buildFinalsDayCard(dateISO) {
+          const key = finalsMap[dateISO];
+          if (!key || !schedules[key]) return '';
+          const blocks = schedules[key];
+          const d = new Date(dateISO + 'T12:00:00');
+          const header = new Intl.DateTimeFormat('en-US', {timeZone, weekday:'long', month:'short', day:'numeric'}).format(d);
+          const rows = blocks.map(b => {
+            const isGap = /BREAK|LUNCH/i.test(b.l);
+            const labelColor = isGap ? 'rgba(255,255,255,0.72)' : 'rgba(255,255,255,0.92)';
+            return `<tr>
+              <td style="color:${labelColor}">${b.l}</td>
+              <td>${fmt12(b.s)} &ndash; ${fmt12(b.e)}</td>
+            </tr>`;
+          }).join('');
+          return `<div class="sched-finals-day">
+            <p class="sched-finals-day-title">${header}</p>
+            <table class="sched-table"><tbody>${rows}</tbody></table>
+          </div>`;
+        }
+
+        const fallCards = _rangeDates(fall.start, fall.end).map(_buildFinalsDayCard).join('');
+        const fallHasSchedule = fallCards.length > 0;
         const fallSection = `<div class="sched-section"${fallPast ? ' style="opacity:.4"' : ''}>
           <p class="sched-section-title">📝 Fall Finals &middot; ${_fmtRange(fall.start, fall.end)}${fallPast ? ' &middot; Complete' : ''}</p>
-          <div style="padding:12px;background:rgba(255,255,255,0.04);border-radius:10px;border:1px solid rgba(255,255,255,0.07);text-align:center">
-            <p style="font-size:11px;font-weight:500;color:#c8efef;line-height:1.5;margin:0">Schedule coming soon &mdash; check back once the district publishes the period breakdown.</p>
-          </div>
+          ${fallHasSchedule
+            ? `<div style="display:flex;flex-direction:column;gap:8px">${fallCards}</div>
+               <p style="font-size:9.5px;color:var(--muted);text-align:center;margin:8px 0 0;opacity:.75;letter-spacing:.04em">10-minute passing periods between blocks</p>`
+            : `<div style="padding:12px;background:rgba(255,255,255,0.04);border-radius:10px;border:1px solid rgba(255,255,255,0.07);text-align:center">
+                 <p style="font-size:11px;font-weight:500;color:#c8efef;line-height:1.5;margin:0">Schedule coming soon &mdash; check back once the district publishes the period breakdown.</p>
+               </div>`}
         </div>`;
 
         // ── Spring Finals ──────────────────────────────────────────────
